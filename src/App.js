@@ -8,12 +8,12 @@ function App() {
   const [selectedOption, setSelectedOption] = useState('');
   const [formData, setFormData] = useState({});
   const [submittedData, setSubmittedData] = useState(null); // Capture submitted result
-  const [isChecked, setIsChecked] = useState(false);
+  const [isInteral, setIsInteral] = useState(false);
   const [attachedFiles, setAttachedFiles] = useState([]);
 
 
   const handleCheckboxChange = (event) => {
-    setIsChecked(event.target.checked); // Update the state based on the checkbox's checked property
+    setIsInteral(event.target.checked); // Update the state based on the checkbox's checked property
   };
 
   const handleSelectChange = (e) => {
@@ -51,17 +51,17 @@ function App() {
     console.log('Submitted:', {
       type: selectedOption,
       data: formData,
-      isChecked: isChecked,
-      attachedFile : attachedFiles,
-      files: attachedFiles.map((file) => file.name), // Just showing file names here
+      isInteral: isInteral,
+      attachedFiles: attachedFiles,
+      files: attachedFiles.map((file) => file.name) // Just showing file names here
     });
 
     // Store submitted data for UI (optional)
     setSubmittedData({
       type: selectedOption,
       data: formData,
-      isChecked: isChecked,
-      attachedFile : attachedFiles
+      isInteral: isInteral,
+      attachedFiles: attachedFiles.map((file) => file.name) // Just showing file names here
     });
 
     // Optionally reset form
@@ -157,12 +157,12 @@ function App() {
       <label>
         <input
           type="checkbox"
-          checked={isChecked} // Controlled component: value determined by state
+          checked={isInteral} // Controlled component: value determined by state
           onChange={handleCheckboxChange} // Attach the event handler
         />
         Check if this document is internal
       </label>
-      <p>Document is {isChecked ? 'internal' : 'public'}.</p>
+      <p>Document is {isInteral ? 'internal' : 'public'}.</p>
     </div>
 
     </div>
